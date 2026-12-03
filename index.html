@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>イベント交換所メモ</title>
+<meta name="description" content="イベント交換所のアイテムをチェックして、必要なコイン数を計算するページ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16131c);--ink:light-dark(#1d1a24,#f3f0f7);--mut:light-dark(#625d6e,#aaa3b6);--line:light-dark(#e4e0ea,#332e3d);--card:light-dark(#faf9fc,#1f1b27);--gold:light-dark(#f2ad00,#ffc21f);--gold2:light-dark(#fff3cc,#3a2f10);--goldink:light-dark(#7a5300,#ffd76a);--berry:light-dark(#c0235f,#ff5c97);--berrybg:light-dark(#fff0f5,#3a1626);--ok:light-dark(#137a43,#4fd38a)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;margin:0}
+img{max-width:100%}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,.big{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+h1{font-size:clamp(26px,3.6vw,40px);margin:0 0 6px}
+.kicker{font-size:14px;color:var(--mut);margin:0 0 4px}
+.top{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.top{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}}
+.ev{display:grid;gap:10px;align-content:start}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.days{font-size:14px;color:var(--mut)}
+.days b{color:var(--berry)}
+.gauge{background:var(--gold2);border-radius:20px;padding:20px 22px;display:grid;gap:14px}
+.gnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.gnums div{display:grid;gap:2px}
+.gnums small{font-size:13px;color:var(--goldink)}
+.big{font-size:clamp(34px,5vw,56px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mid{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:clamp(22px,2.6vw,30px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.coin{display:inline-block;width:.72em;height:.72em;border-radius:50%;background:var(--gold);box-shadow:inset -.08em -.08em 0 rgba(0,0,0,.18),inset .06em .06em 0 rgba(255,255,255,.5);margin-right:.15em;vertical-align:-.02em}
+.bar{position:relative;height:30px;border-radius:15px;background:var(--bg);overflow:hidden;border:1.5px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.bar i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(135deg,var(--gold) 0 12px,color-mix(in srgb,var(--gold) 82%,#fff) 12px 24px);transition:width .35s}
+.bar em{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);font-style:normal}
+.bar span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700}
+.verdict{font-weight:700;font-size:15px}
+.verdict.ng{color:var(--berry)}.verdict.ok{color:var(--ok)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1.5px solid var(--line);padding-top:16px;margin-top:20px}
+button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button:hover{border-color:var(--ink)}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:10px}
+@media(max-width:480px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}
+.grp{margin-top:18px}
+.gh{width:100%;min-height:48px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:6px 12px;border:0;background:var(--card);border-bottom:2px solid var(--ink);border-radius:12px 12px 0 0;text-align:left}
+.gh:hover{background:color-mix(in srgb,var(--card) 80%,var(--gold2))}
+.gh h2{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:19px;margin:0;display:flex;align-items:center;gap:8px}
+.gh h2::before{content:"";width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid currentColor;transition:transform .15s}
+.grp.closed .gh h2::before{transform:rotate(-90deg)}
+.grp.closed .gh{border-radius:12px}
+.gh span{font-size:13px;font-weight:400;color:var(--mut)}
+.gh b{color:var(--ink);font-variant-numeric:tabular-nums}
+.it{position:relative;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 7px 7px;display:grid;gap:3px;cursor:pointer;align-content:start;transition:border-color .15s,background .15s}
+.it:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.it.on{border-color:var(--berry);background:var(--berrybg)}
+.chk{position:absolute;top:5px;left:5px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;z-index:1}
+.it.on .chk{background:var(--berry);border-color:var(--berry)}
+.thumb{height:64px;display:grid;place-items:center;margin-top:4px}
+.thumb img{width:52px;height:52px;object-fit:contain}
+.it.out .thumb{opacity:.5}
+.nm{font-size:12.5px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;overflow-wrap:anywhere}
+.tag{font-size:11px;font-weight:700;color:var(--mut)}
+.pr{display:flex;align-items:center;gap:2px;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:3px;font-size:11px;color:var(--mut);flex-wrap:wrap}
+.qty button{min-height:26px;width:26px;padding:0;justify-content:center;border-radius:7px;font-size:14px}
+.qty b{min-width:1.4em;text-align:center;color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.qty .sum{margin-left:auto;color:var(--ink);font-weight:700;white-space:nowrap}
+.msg{border:2px dashed var(--line);border-radius:16px;padding:32px;text-align:center;color:var(--mut);margin-top:14px}
+.note{font-size:13px;color:var(--mut);margin:16px 0 0}
+.sticky{position:sticky;bottom:0;z-index:5;background:var(--ink);color:var(--bg);display:none;justify-content:space-between;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));font-weight:700}
+@media(max-width:819px){.sticky{display:flex}}
+.ov{position:fixed;inset:0;background:rgba(10,8,14,.72);z-index:20;display:grid;place-items:center;padding:16px}
+.box{background:var(--bg);border-radius:16px;padding:16px;width:min(760px,100%);max-height:100%;overflow:auto;display:grid;gap:12px}
+.box h3{margin:0;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:20px}
+.hint{font-size:13px;color:var(--mut);margin:0}
+.xprev{max-height:65vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.xprev img{display:block;width:100%}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.bar i,.it,.gh h2::before{transition:none}}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div class="ev">
+      <p class="kicker">イベント交換所メモ</p>
+      <h1 id="title">読み込み中…</h1>
+      <div class="row" id="evPick" hidden><label class="f" style="flex-direction:row;display:flex;align-items:center;gap:6px">イベント<select id="evSel"></select></label></div>
+      <div class="days" id="days"></div>
+      <label class="f" style="max-width:220px">いま持っているコイン<input id="owned" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+    </div>
+    <div class="gauge" aria-live="polite">
+      <div class="gnums">
+        <div><small>チェックしたアイテムに必要</small><span class="big" id="need"><span class="coin"></span>0</span></div>
+        <div><small id="restLbl">あと集めるコイン</small><span class="mid" id="rest">0</span></div>
+      </div>
+      <div class="bar"><i id="fill" style="width:0"></i><em id="mark" hidden></em><span id="pct"></span></div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+  </div>
+
+  <div class="tools">
+    <button id="all">全部チェック</button>
+    <button id="none">チェックを外す</button>
+    <button class="pri" id="export" disabled>選んだアイテムを画像で保存</button>
+    <label class="f" style="flex-direction:row;display:flex;align-items:center;gap:6px;margin-left:auto">並べ替え
+      <select id="sort"><option value="">ショップの並び順</option><option value="desc">コインが多い順</option><option value="asc">コインが少ない順</option><option value="on">チェックを先に</option></select></label>
+  </div>
+  <div id="grid"></div>
+  <p class="note" id="note">欲しいアイテムをタップしてチェックし、「−／＋」で個数を変えられます。チェックと個数は、このブラウザにだけ保存されます。</p>
+</div></div>
+<div class="sticky"><span id="sN">必要 0</span><span id="sR"></span></div>
+<div class="ov" id="xp" hidden><div class="box" role="dialog" aria-label="画像で保存">
+  <h3>交換リストの画像</h3>
+  <div class="xprev"><img id="xpImg" alt="選んだアイテムの一覧画像"></div>
+  <p class="hint">保存がうまくいかないときは、画像を右クリック（スマホは長押し）して保存してください。</p>
+  <div class="row"><span style="flex:1"></span><button id="xpClose">閉じる</button><a class="btn" id="xpSave" download="交換リスト.png">画像を保存</a></div>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('ja-JP');
+let EV=null,ITEMS=[],V={owned:0,picks:{},closed:{},sort:''};
+const KEY=()=>'ecs:'+EV.id;
+const load=()=>{V={owned:0,picks:{},closed:{},sort:''};try{Object.assign(V,JSON.parse(localStorage.getItem(KEY())||'{}'))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY(),JSON.stringify(V))}catch(e){}};
+const pick=it=>V.picks[it.id]||{on:false,qty:1};
+const setPick=(it,p)=>{V.picks[it.id]=p;save()};
+const chosen=()=>ITEMS.filter(i=>pick(i).on);
+const sumOf=its=>its.reduce((a,i)=>{const p=pick(i);return a+(p.on?i.cost*p.qty:0)},0);
+function groupsOf(list){const g=new Map();for(const it of ITEMS){const k=it.shop||'';if(!g.has(k))g.set(k,[])}for(const it of list)g.get(it.shop||'').push(it);return g}
+
+function render(){
+  let list=ITEMS.slice();
+  if(V.sort==='desc')list.sort((a,b)=>b.cost-a.cost);
+  if(V.sort==='asc')list.sort((a,b)=>a.cost-b.cost);
+  if(V.sort==='on')list.sort((a,b)=>pick(b).on-pick(a).on);
+  const groups=groupsOf(list),many=groups.size>1||[...groups.keys()][0];
+  $('grid').innerHTML=[...groups].map(([g,its])=>{const cl=many&&V.closed[g],n=its.filter(i=>pick(i).on).length;
+    return `<section class="grp${cl?' closed':''}">`+(many?`<button class="gh" data-grp="${esc(g)}" aria-expanded="${!cl}"><h2>${esc(g||'その他')}</h2><span>${its.length}件 ／ チェック ${n}件 <b>${fmt(sumOf(its))}</b> コイン</span></button>`:'')+(cl?'':`<div class="grid">${its.map(card).join('')}</div>`)+'</section>'}).join('');
+  $('export').disabled=!chosen().length;
+  totals();
+}
+function card(it){const p=pick(it);
+  return `<div class="it${p.on?' on':''}${it.out?' out':''}" data-id="${esc(it.id)}" role="checkbox" aria-checked="${p.on}" tabindex="0">
+    <span class="chk" aria-hidden="true">${p.on?'✓':''}</span>
+    <div class="thumb">${it.icon?`<img alt="" loading="lazy" src="${esc(EV.dir+it.icon)}">`:''}</div>
+    <div class="nm" title="${esc(it.name)}">${esc(it.name)}</div>${it.out?'<span class="tag">購入不可</span>':''}
+    <div class="pr"><span class="coin"></span>${fmt(it.cost)}</div>
+    <div class="qty"><button data-act="dec" aria-label="減らす">−</button><b>${p.qty}</b><button data-act="inc" aria-label="増やす">＋</button>${it.limit?`<span>上限${esc(it.limit)}</span>`:''}${p.qty>1?`<span class="sum">計${fmt(it.cost*p.qty)}</span>`:''}</div>
+  </div>`}
+function totals(){
+  const ch=chosen(),need=sumOf(ITEMS),own=+V.owned||0,rest=need-own,cnt=ch.length;
+  $('need').innerHTML='<span class="coin"></span>'+fmt(need);
+  $('restLbl').textContent=rest>0?'あと集めるコイン':'余るコイン';
+  $('rest').textContent=fmt(Math.abs(rest));$('rest').style.color=rest>0?'var(--berry)':'var(--ok)';
+  const max=Math.max(need,own,1);
+  $('fill').style.width=(own/max*100)+'%';
+  $('mark').hidden=!need;$('mark').style.left=`calc(${need/max*100}% - 2px)`;
+  $('pct').textContent=need?`${Math.min(999,Math.round(own/need*100))}%`:'';
+  const v=$('verdict');v.className='verdict '+(rest>0?'ng':'ok');
+  v.textContent=!cnt?'欲しいアイテムをタップしてチェックしてください':rest>0?`${cnt}種類を交換するには、あと ${fmt(rest)} コイン必要です`:`${cnt}種類すべて交換できます（${fmt(-rest)} コイン余り）`;
+  $('sN').textContent=`必要 ${fmt(need)}`;$('sR').textContent=rest>0?`あと ${fmt(rest)}`:`余り ${fmt(-rest)}`;
+  const ms=EV.end?new Date(EV.end)-Date.now():null;
+  const dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),per=ms>0?Math.max(1,ms/864e5):1;
+  const endS=EV.end?(()=>{const d=new Date(EV.end);return `${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`})():'';
+  $('days').innerHTML=ms==null?'':ms<0?`交換期限（${esc(endS)}頃）を過ぎています`:`期限 ${esc(endS)}頃まで <b>あと${dd}日${hh}時間</b>`+(rest>0?` ／ 1日あたり約 ${fmt(Math.ceil(rest/per))} コイン`:'');
+}
+$('grid').addEventListener('click',e=>{
+  const gb=e.target.closest('[data-grp]');if(gb){const g=gb.dataset.grp;V.closed[g]=!V.closed[g];save();render();return}
+  const c=e.target.closest('.it');if(!c)return;const it=ITEMS.find(i=>i.id===c.dataset.id);const p={...pick(it)};
+  const act=e.target.closest('[data-act]')?.dataset.act;
+  if(act==='inc'){if(it.limit&&p.qty>=it.limit)return;p.qty++;p.on=true}
+  else if(act==='dec')p.qty=Math.max(1,p.qty-1);
+  else p.on=!p.on;
+  setPick(it,p);render();
+});
+$('grid').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.classList.contains('it')){e.preventDefault();const it=ITEMS.find(i=>i.id===e.target.dataset.id);setPick(it,{...pick(it),on:!pick(it).on});render();$('grid').querySelector(`[data-id="${CSS.escape(it.id)}"]`)?.focus()}});
+$('all').onclick=()=>{ITEMS.forEach(i=>{if(!i.out)V.picks[i.id]={...pick(i),on:true}});save();render()};
+$('none').onclick=()=>{ITEMS.forEach(i=>{V.picks[i.id]={...pick(i),on:false}});save();render()};
+$('sort').onchange=e=>{V.sort=e.target.value;save();render()};
+$('owned').oninput=e=>{V.owned=Math.max(0,parseInt(e.target.value)||0);save();totals()};
+
+// export the chosen items as one PNG
+const loadImg=src=>new Promise((ok,ng)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ng;i.src=src});
+function wrap(g,text,maxW,maxLines){const out=[];let line='';for(const ch of text){if(g.measureText(line+ch).width>maxW&&line){out.push(line);line=ch;if(out.length===maxLines)break}else line+=ch}
+  if(out.length<maxLines&&line)out.push(line);else if(out.length===maxLines&&line){let l=out[maxLines-1];while(l&&g.measureText(l+'…').width>maxW)l=l.slice(0,-1);out[maxLines-1]=l+'…'}return out}
+async function buildImage(){
+  const ch=chosen(),groups=groupsOf(ch),need=sumOf(ITEMS),own=+V.owned||0,rest=need-own;
+  const W=1080,P=48,RH=84,IC=60,D='"M PLUS Rounded 1c","Noto Sans JP",sans-serif',T='"Noto Sans JP",sans-serif';
+  const all=EV.title+ch.map(i=>i.name+(i.shop||'')).join('')+'交換リスト作成期限頃必要コイン所持不足余り個件0123456789,×/:・…（）イベント交換所メモで';
+  try{await Promise.all([document.fonts.load(`800 40px ${D}`,all),document.fonts.load(`700 24px ${T}`,all),document.fonts.load(`400 20px ${T}`,all)])}catch(e){}
+  const shops=[...groups].filter(([,its])=>its.length);
+  const H=P+64+40+150+shops.reduce((a,[,its])=>a+64+its.length*RH+8,0)+40+P;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.fillStyle='#ffffff';g.fillRect(0,0,W,H);g.textBaseline='top';let y=P;
+  g.fillStyle='#1d1a24';g.font=`800 40px ${D}`;g.fillText(wrap(g,EV.title,W-2*P,1)[0],P,y);y+=56;
+  const now=new Date(),e=EV.end?new Date(EV.end):null;
+  g.font=`400 20px ${T}`;g.fillStyle='#625d6e';g.fillText(`${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()} 作成`+(e?` ・ 期限 ${e.getMonth()+1}/${e.getDate()}頃`:'')+` ・ ${ch.length}件`,P,y);y+=48;
+  g.fillStyle='#fff3cc';g.beginPath();g.roundRect(P,y,W-2*P,120,20);g.fill();
+  const col=(W-2*P)/3,lab=['必要コイン','所持コイン',rest>0?'不足':'余り'],val=[need,own,Math.abs(rest)],clr=['#1d1a24','#1d1a24',rest>0?'#c0235f':'#137a43'];
+  for(let i=0;i<3;i++){const x=P+24+col*i;g.font=`700 18px ${T}`;g.fillStyle='#7a5300';g.fillText(lab[i],x,y+22);g.font=`800 ${i?36:44}px ${D}`;g.fillStyle=clr[i];g.fillText(fmt(val[i]),x,y+52)}
+  y+=150;
+  const icons=new Map(await Promise.all(ch.map(async i=>[i.id,i.icon?await loadImg(EV.dir+i.icon).catch(()=>null):null])));
+  for(const[shop,its]of shops){
+    g.font=`800 24px ${D}`;g.fillStyle='#1d1a24';g.fillText(shop||'その他',P,y+14);
+    const st=fmt(sumOf(its))+' コイン';g.font=`700 20px ${T}`;g.fillStyle='#625d6e';g.fillText(st,W-P-g.measureText(st).width,y+18);
+    g.fillStyle='#1d1a24';g.fillRect(P,y+54,W-2*P,2);y+=64;
+    for(const it of its){const p=pick(it),im=icons.get(it.id);
+      g.fillStyle='#f6f4f9';g.beginPath();g.roundRect(P,y+10,IC+4,IC+4,12);g.fill();
+      if(im){const k=Math.min(IC/im.width,IC/im.height);g.drawImage(im,P+2+(IC-im.width*k)/2,y+12+(IC-im.height*k)/2,im.width*k,im.height*k)}
+      const sub=fmt(it.cost*p.qty);g.font=`800 26px ${D}`;const subW=g.measureText(sub).width;g.fillStyle='#1d1a24';g.fillText(sub,W-P-subW,y+18);
+      const unit=`${fmt(it.cost)} × ${p.qty}`;g.font=`400 18px ${T}`;g.fillStyle='#625d6e';const uw=g.measureText(unit).width;g.fillText(unit,W-P-uw,y+52);
+      g.font=`700 22px ${T}`;g.fillStyle='#1d1a24';const nx=P+IC+24,mw=W-P-Math.max(subW,uw)-32-nx,ls=wrap(g,it.name,mw,2);
+      ls.forEach((l,k)=>g.fillText(l,nx,y+(ls.length>1?14:28)+k*30));
+      g.fillStyle='#e4e0ea';g.fillRect(nx,y+RH-1,W-P-nx,1);y+=RH}
+    y+=8}
+  g.font=`400 16px ${T}`;g.fillStyle='#8a8494';g.fillText('イベント交換所メモで作成',P,H-P-10);
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+let xpUrl=null;
+$('export').onclick=async()=>{const b=$('export'),old=b.textContent;b.disabled=true;b.textContent='画像を作成中…';
+  try{const blob=await buildImage();if(xpUrl)URL.revokeObjectURL(xpUrl);xpUrl=URL.createObjectURL(blob);
+    const now=new Date();$('xpImg').src=xpUrl;$('xpSave').href=xpUrl;$('xpSave').download=`交換リスト_${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}.png`;$('xp').hidden=false}
+  catch(e){console.error(e)}finally{b.textContent=old;b.disabled=!chosen().length}};
+$('xpClose').onclick=()=>{$('xp').hidden=true};
+$('xp').onclick=e=>{if(e.target.id==='xp')$('xp').hidden=true};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('xp').hidden=true});
+
+// load data
+async function openEvent(ev){
+  EV=ev;load();$('title').textContent=ev.title;document.title=ev.title+' ｜ イベント交換所メモ';
+  $('owned').value=V.owned||'';$('sort').value=V.sort||'';
+  $('grid').innerHTML='<div class="msg">読み込み中…</div>';
+  try{ITEMS=await fetch(ev.dir+'items.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()})}
+  catch(e){$('grid').innerHTML='<div class="msg">アイテム一覧を読み込めませんでした。時間をおいて再読み込みしてください。</div>';return}
+  $('note').textContent=`データ更新日 ${ev.updated||'-'}。欲しいアイテムをタップしてチェックし、「−／＋」で個数を変えられます。チェックと個数は、このブラウザにだけ保存されます。`;
+  render();
+}
+(async()=>{
+  let evs=[];
+  try{evs=await fetch('data/events.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){}
+  if(!evs.length){$('title').textContent='イベント交換所メモ';$('grid').innerHTML='<div class="msg">公開中のイベントはありません。</div>';return}
+  if(evs.length>1){$('evPick').hidden=false;$('evSel').innerHTML=evs.map((e,i)=>`<option value="${i}">${esc(e.title)}</option>`).join('');$('evSel').onchange=e=>openEvent(evs[+e.target.value])}
+  openEvent(evs[0]);
+})();
+}
+</script>
+</body>
+</html>

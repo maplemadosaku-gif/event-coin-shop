@@ -1,0 +1,659 @@
+[
+ {
+  "id": "001",
+  "name": "ルートアビス(バンバン)カオス入場券",
+  "cost": 250,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーチケットショップ",
+  "icon": "icons/001.png"
+ },
+ {
+  "id": "002",
+  "name": "ルートアビス(ピエール)カオス入場券",
+  "cost": 250,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーチケットショップ",
+  "icon": "icons/002.png"
+ },
+ {
+  "id": "003",
+  "name": "ルートアビス(ブラッディクイーン)カオス入場券",
+  "cost": 250,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーチケットショップ",
+  "icon": "icons/003.png"
+ },
+ {
+  "id": "004",
+  "name": "ルートアビス(ベルルム)カオス入場券",
+  "cost": 250,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーチケットショップ",
+  "icon": "icons/004.png"
+ },
+ {
+  "id": "005",
+  "name": "アーケインリバーダンジョン入場券",
+  "cost": 80,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーチケットショップ",
+  "icon": "icons/005.png"
+ },
+ {
+  "id": "006",
+  "name": "空間の境界時間チャージ券(60分)",
+  "cost": 150,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーチケットショップ",
+  "icon": "icons/006.png"
+ },
+ {
+  "id": "007",
+  "name": "ミニダンジョン入場券",
+  "cost": 10,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーチケットショップ",
+  "icon": "icons/007.png"
+ },
+ {
+  "id": "008",
+  "name": "装備ダンジョン入場券",
+  "cost": 20,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーチケットショップ",
+  "icon": "icons/008.png"
+ },
+ {
+  "id": "009",
+  "name": "タンユンの料理教室入場券",
+  "cost": 50,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーチケットショップ",
+  "icon": "icons/009.png"
+ },
+ {
+  "id": "010",
+  "name": "ディメンションインベイド入場券",
+  "cost": 30,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーチケットショップ",
+  "icon": "icons/010.png"
+ },
+ {
+  "id": "011",
+  "name": "モンスターカーニバル入場券",
+  "cost": 30,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーチケットショップ",
+  "icon": "icons/011.png"
+ },
+ {
+  "id": "012",
+  "name": "モンスターパーク入場券",
+  "cost": 30,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーチケットショップ",
+  "icon": "icons/012.png"
+ },
+ {
+  "id": "013",
+  "name": "アーケインシンボル:モラス ×5",
+  "cost": 200,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/013.png"
+ },
+ {
+  "id": "014",
+  "name": "アーケインシンボル:エスフェラ ×5",
+  "cost": 200,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/014.png"
+ },
+ {
+  "id": "015",
+  "name": "ロイヤルヘアクーポン",
+  "cost": 900,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/015.png"
+ },
+ {
+  "id": "016",
+  "name": "ロイヤル整形クーポン",
+  "cost": 550,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/016.png"
+ },
+ {
+  "id": "017",
+  "name": "一般ミックス染色クーポン",
+  "cost": 1100,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/017.png"
+ },
+ {
+  "id": "018",
+  "name": "自動戦闘チャージ券(30分)",
+  "cost": 300,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/018.png"
+ },
+ {
+  "id": "019",
+  "name": "自動戦闘チャージ券(10分)",
+  "cost": 100,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/019.png"
+ },
+ {
+  "id": "020",
+  "name": "イエロー経験値アップクーポン",
+  "cost": 300,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/020.png"
+ },
+ {
+  "id": "021",
+  "name": "オレンジ経験値アップクーポン",
+  "cost": 150,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/021.png"
+ },
+ {
+  "id": "022",
+  "name": "装備強化メルマイレージカード(5000万)",
+  "cost": 1200,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/022.png"
+ },
+ {
+  "id": "023",
+  "name": "成長メルマイレージカード(5000万)",
+  "cost": 1200,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/023.png"
+ },
+ {
+  "id": "024",
+  "name": "コアジェムストーン",
+  "cost": 200,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/024.png"
+ },
+ {
+  "id": "025",
+  "name": "謎のモンスターエッグ",
+  "cost": 1000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/025.png"
+ },
+ {
+  "id": "026",
+  "name": "[イベント]スペシャル魂の宝珠100%",
+  "cost": 1000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/026.png"
+ },
+ {
+  "id": "027",
+  "name": "ダメージスキンカスタムスロット拡張券",
+  "cost": 550,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/027.png"
+ },
+ {
+  "id": "028",
+  "name": "潜在能力の書(エピック)100%",
+  "cost": 1000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/028.png"
+ },
+ {
+  "id": "029",
+  "name": "空間の境界経験のエキス",
+  "cost": 800,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/029.png"
+ },
+ {
+  "id": "030",
+  "name": "アーケインシンボル:消滅の旅路 ×5",
+  "cost": 200,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/030.png"
+ },
+ {
+  "id": "031",
+  "name": "アーケインシンボル:チューチューアイランド ×5",
+  "cost": 200,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/031.png"
+ },
+ {
+  "id": "032",
+  "name": "アーケインシンボル:レヘルン ×5",
+  "cost": 200,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/032.png"
+ },
+ {
+  "id": "033",
+  "name": "アーケインシンボル:アルカナ ×5",
+  "cost": 200,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/033.png"
+ },
+ {
+  "id": "034",
+  "name": "レジェンダリー合成石Lv100",
+  "cost": 3500,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/034.png"
+ },
+ {
+  "id": "035",
+  "name": "銅色刻印の印章",
+  "cost": 3200,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/035.png"
+ },
+ {
+  "id": "036",
+  "name": "E.X.Pエントロピー",
+  "cost": 2400,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/036.png"
+ },
+ {
+  "id": "037",
+  "name": "ジュエルS等級選択ボックス",
+  "cost": 1000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/037.png"
+ },
+ {
+  "id": "038",
+  "name": "万能ジュエル(S)",
+  "cost": 1000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/038.png"
+ },
+ {
+  "id": "039",
+  "name": "ラッキーデイの書(5%)",
+  "cost": 1300,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/039.png"
+ },
+ {
+  "id": "040",
+  "name": "ラッキーデイの書(3%)",
+  "cost": 800,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/040.png"
+ },
+ {
+  "id": "041",
+  "name": "セーフティーシールド",
+  "cost": 600,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/041.png"
+ },
+ {
+  "id": "042",
+  "name": "プロテクトシールド",
+  "cost": 750,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/042.png"
+ },
+ {
+  "id": "043",
+  "name": "レッドキューブ",
+  "cost": 250,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/043.png"
+ },
+ {
+  "id": "044",
+  "name": "ブラックキューブ",
+  "cost": 400,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/044.png"
+ },
+ {
+  "id": "045",
+  "name": "怪しいアディショナルキューブ ×300",
+  "cost": 600,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/045.png"
+ },
+ {
+  "id": "046",
+  "name": "永遠の転生の炎",
+  "cost": 10000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/046.png"
+ },
+ {
+  "id": "047",
+  "name": "強力な転生の炎",
+  "cost": 3500,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/047.png"
+ },
+ {
+  "id": "048",
+  "name": "光るアクセサリースタフォ拡張石",
+  "cost": 6500,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/048.png"
+ },
+ {
+  "id": "049",
+  "name": "経験のコアジェムストーン",
+  "cost": 2000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/049.png"
+ },
+ {
+  "id": "050",
+  "name": "自動戦闘チャージ拡張券(1時間)",
+  "cost": 600,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/050.png"
+ },
+ {
+  "id": "051",
+  "name": "潜在能力の書(ユニーク)30%",
+  "cost": 4500,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/051.png"
+ },
+ {
+  "id": "052",
+  "name": "スターフォース★+1確率強化100%クーポン(★0~13)",
+  "cost": 1000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/052.png"
+ },
+ {
+  "id": "053",
+  "name": "スターフォース★+1確率強化100%クーポン(★13~14)",
+  "cost": 2000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/053.png"
+ },
+ {
+  "id": "054",
+  "name": "スターフォース★+1確率強化100%クーポン(★15~20)",
+  "cost": 5000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/054.png"
+ },
+ {
+  "id": "055",
+  "name": "スターフォース★+1確率強化50%クーポン(★20~21)",
+  "cost": 7000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/055.png"
+ },
+ {
+  "id": "056",
+  "name": "スターフォース★15強化100%クーポン",
+  "cost": 4000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/056.png"
+ },
+ {
+  "id": "057",
+  "name": "レジェンダリー合成石Lv120",
+  "cost": 6000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバーイベントショップ",
+  "icon": "icons/057.png"
+ },
+ {
+  "id": "058",
+  "name": "ゼリッピペットボックス",
+  "cost": 1500,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバースペシャルショップ",
+  "icon": "icons/058.png"
+ },
+ {
+  "id": "059",
+  "name": "ゼリーキングライディング",
+  "cost": 1500,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバースペシャルショップ",
+  "icon": "icons/059.png"
+ },
+ {
+  "id": "060",
+  "name": "ゼリッピエフェクト",
+  "cost": 2000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバースペシャルショップ",
+  "icon": "icons/060.png"
+ },
+ {
+  "id": "061",
+  "name": "フラワーゼリッピエフェクト",
+  "cost": 2000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバースペシャルショップ",
+  "icon": "icons/061.png"
+ },
+ {
+  "id": "062",
+  "name": "エンゼルッピエフェクト",
+  "cost": 2000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバースペシャルショップ",
+  "icon": "icons/062.png"
+ },
+ {
+  "id": "063",
+  "name": "スノーピカホワイトダメージスキン(ユニット)",
+  "cost": 6000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバースペシャルショップ",
+  "icon": "icons/063.png"
+ },
+ {
+  "id": "064",
+  "name": "テイルズウィーバー称号",
+  "cost": 1000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバースペシャルショップ",
+  "icon": "icons/064.png"
+ },
+ {
+  "id": "065",
+  "name": "アディショナル潜在能力の書20%",
+  "cost": 1500,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバースペシャルショップ",
+  "icon": "icons/065.png"
+ },
+ {
+  "id": "066",
+  "name": "スターフォース★+1確率強化50%クーポン(★22~23)",
+  "cost": 12000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバースペシャルショップ",
+  "icon": "icons/066.png"
+ },
+ {
+  "id": "067",
+  "name": "ラッキーデイの書(10%)",
+  "cost": 2000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバースペシャルショップ",
+  "icon": "icons/067.png"
+ },
+ {
+  "id": "068",
+  "name": "ラッキーデイの書(15%)",
+  "cost": 5000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバースペシャルショップ",
+  "icon": "icons/068.png"
+ },
+ {
+  "id": "069",
+  "name": "下級アディショナル刻印の印章",
+  "cost": 10000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバースペシャルショップ",
+  "icon": "icons/069.png"
+ },
+ {
+  "id": "070",
+  "name": "レジェンダリー合成石Lv140",
+  "cost": 10000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバースペシャルショップ",
+  "icon": "icons/070.png"
+ },
+ {
+  "id": "071",
+  "name": "スターフォース★20強化50%クーポン",
+  "cost": 8000,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバースペシャルショップ",
+  "icon": "icons/071.png"
+ },
+ {
+  "id": "072",
+  "name": "ポリスコーデボックス",
+  "cost": 1500,
+  "limit": null,
+  "out": false,
+  "shop": "テイルズウィーバースペシャルショップ",
+  "icon": "icons/072.png"
+ },
+ {
+  "id": "073",
+  "name": "ティチエルコーデボックス",
+  "cost": 1500,
+  "limit": null,
+  "out": true,
+  "shop": "テイルズウィーバースペシャルショップ",
+  "icon": "icons/073.png"
+ }
+]
