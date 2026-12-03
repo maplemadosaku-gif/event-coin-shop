@@ -38,7 +38,7 @@ data/
 ## イベントごとの更新手順
 
 1. 交換所の各タブのスクショを撮り、Claude Code に渡して「event-coin-shop を更新して」と頼む
-2. Claude がスクショを読み取り、アイコンを切り抜いて `data/<新しいイベントID>/` を作り、`events.json` の先頭に追加する
+2. Claude がスクショを読み取り、アイテム名・コイン数・アイコン位置を `reading.json` の形にまとめる。`node tools/build-event.js reading.json data/<新しいイベントID>` でアイコンを切り抜いて `items.json` を作り、`events.json` の先頭にイベントを追加する（`tools/` は macOS の `sips` を使う。形式は `tools/build-event.js` 冒頭のコメント参照）
 3. `gh-pages` ブランチにコミットして push すると、数分で公開ページに反映される
 
 公開は `gh-pages` ブランチから行っています（`main` ブランチは使いません）。
